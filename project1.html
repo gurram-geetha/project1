@@ -1,0 +1,260 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio Builder</title>
+  <link rel="stylesheet" href="project1.css">
+</head>
+<body>
+
+<!-- PORTFOLIO FORM -->
+<section id="formPage" class="form-page">
+  <form id="portfolioForm" class="form">
+
+    <header class="form-header">
+      <span>PERSONAL PORTFOLIO BUILDER</span>
+      <h1>Create Your <b>Portfolio.</b></h1>
+      <p>Build your professional identity and showcase your work.</p>
+    </header>
+
+    <!-- PERSONAL DETAILS -->
+    <fieldset>
+      <legend>Personal Information</legend>
+
+      <div class="grid">
+        <div class="field">
+          <label for="fullName">Full Name</label>
+          <input id="fullName" placeholder="Enter your full name" required>
+        </div>
+
+        <div class="field">
+          <label for="jobRole">Professional Role</label>
+          <input id="jobRole" placeholder="Enter your professional role" required>
+        </div>
+
+        <div class="field">
+          <label for="location">Location</label>
+          <input id="location" placeholder="Enter your location" required>
+        </div>
+
+        <div class="field">
+          <label for="email">Email Address</label>
+          <input id="email" type="email" placeholder="Enter your email" required>
+        </div>
+
+        <div class="field">
+          <label for="phone">Phone Number</label>
+          <input id="phone" placeholder="Enter your phone number">
+        </div>
+
+        <div class="field">
+          <label for="careerStatus">Career Status</label>
+          <select id="careerStatus">
+            <option value="Fresher">Fresher</option>
+            <option value="Experienced">Experienced</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="about">About Me</label>
+        <textarea id="about" placeholder="Write a short introduction about yourself..." required></textarea>
+      </div>
+    </fieldset>
+
+    <!-- EXPERIENCE -->
+    <fieldset id="experienceSection">
+      <legend>Work Experience</legend>
+
+      <div class="grid">
+        <div class="field">
+          <label for="company">Company Name</label>
+          <input id="company" placeholder="Enter company name">
+        </div>
+
+        <div class="field">
+          <label for="experienceRole">Job Position</label>
+          <input id="experienceRole" placeholder="Enter job position">
+        </div>
+
+        <div class="field">
+          <label for="experienceDuration">Duration</label>
+          <input id="experienceDuration" placeholder="Enter work duration">
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="responsibilities">Responsibilities</label>
+        <textarea id="responsibilities" placeholder="Describe your responsibilities"></textarea>
+      </div>
+    </fieldset>
+
+    <!-- SKILLS -->
+    <fieldset>
+      <legend>Technical Skills</legend>
+
+      <div class="field">
+        <label for="skills">Skills</label>
+        <textarea id="skills" placeholder="Enter skills separated by commas" required></textarea>
+      </div>
+    </fieldset>
+
+    <!-- EDUCATION -->
+    <fieldset>
+      <legend>Education</legend>
+
+      <div class="grid">
+        <div class="field">
+          <label for="degree">Degree</label>
+          <input id="degree" placeholder="Enter your degree" required>
+        </div>
+
+        <div class="field">
+          <label for="college">College / University</label>
+          <input id="college" placeholder="Enter college name" required>
+        </div>
+
+        <div class="field">
+          <label for="educationYear">Graduation Year</label>
+          <input id="educationYear" placeholder="Enter graduation year">
+        </div>
+
+        <div class="field">
+          <label for="educationScore">CGPA / Percentage</label>
+          <input id="educationScore" placeholder="Enter your score">
+        </div>
+      </div>
+    </fieldset>
+
+    <!-- PROJECTS -->
+    <fieldset>
+      <legend>My Projects</legend>
+      <p class="form-help">Add your projects and showcase your work.</p>
+
+      <div id="projectFields"></div>
+
+      <button type="button" id="addProject" class="add-project">
+        + Add Another Project
+      </button>
+    </fieldset>
+
+    <!-- SOCIAL LINKS -->
+    <fieldset>
+      <legend>Social Profiles</legend>
+
+      <div class="grid">
+        <div class="field">
+          <label for="linkedin">LinkedIn Profile</label>
+          <input id="linkedin" placeholder="Enter LinkedIn URL">
+        </div>
+
+        <div class="field">
+          <label for="github">GitHub Profile</label>
+          <input id="github" placeholder="Enter GitHub URL">
+        </div>
+      </div>
+    </fieldset>
+
+    <button type="submit" class="generate-button">
+      Generate My Portfolio ↗
+    </button>
+
+  </form>
+</section>
+
+<!-- GENERATED PORTFOLIO -->
+<section id="portfolioPage" hidden>
+
+  <nav class="nav">
+    <a id="brandName" href="#home"></a>
+
+    <div>
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section id="home" class="hero">
+    <span>WELCOME TO MY PORTFOLIO</span>
+    <h1 id="portfolioName"></h1>
+    <h2 id="portfolioRole"></h2>
+    <p id="portfolioLocation"></p>
+    <a href="#projects" class="btn">Explore My Work ↗</a>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="section">
+    <small>GET TO KNOW ME</small>
+    <h2>About Me</h2>
+    <p id="portfolioAbout"></p>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="portfolioExperienceSection" class="section" hidden>
+    <small>MY PROFESSIONAL JOURNEY</small>
+    <h2>Work Experience</h2>
+    <h3 id="portfolioExperienceRole"></h3>
+    <p id="portfolioCompany"></p>
+    <p id="portfolioExperienceDuration"></p>
+    <p id="portfolioResponsibilities"></p>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills" class="section light">
+    <small>MY EXPERTISE</small>
+    <h2>Technical Skills</h2>
+    <div id="skillsList" class="skills"></div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects" class="section">
+    <small>SELECTED WORK</small>
+    <h2>My Projects</h2>
+    <div id="portfolioProjects" class="projects"></div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education" class="section light">
+    <small>ACADEMIC BACKGROUND</small>
+    <h2>Education</h2>
+
+    <div class="education">
+      <h3 id="portfolioDegree"></h3>
+      <p id="portfolioCollege"></p>
+      <p id="portfolioEducationYear"></p>
+      <p id="portfolioScore"></p>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="contact">
+    <small>LET'S CONNECT</small>
+    <h2>Contact Me</h2>
+    <p>Have an opportunity or want to connect? Feel free to reach out.</p>
+
+    <a id="portfolioContactEmail"></a>
+    <p id="portfolioPhone"></p>
+    <p id="portfolioContactLocation"></p>
+
+    <div id="socialLinks"></div>
+  </section>
+
+  <footer>
+    Designed by <span id="portfolioFooterName"></span> · © 2026
+  </footer>
+
+  <button type="button" id="editButton" class="edit">
+    ✎ Edit Portfolio
+  </button>
+
+</section>
+
+<script src="project1.js"></script>
+</body>
+</html>
